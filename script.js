@@ -18,18 +18,31 @@ setInterval(clock, 1000);
 // const timer = document.querySelector('.timer');
 const btnRestart = document.querySelector('[data-stop]');
 const btnStart = document.querySelector('[data-start]');
-const stopwatch = document.querySelector('[data-stopwatch]')
+const stopwatch = document.querySelector('[data-stopwatch]');
+const container = document.querySelector('[data-container]');
 
 let secundomerID;
 
 btnRestart.addEventListener('click', () => {
-    clearInterval(secundomerID);
-    hour = 0;
-    minute = 0;
-    second = 0;
-    milsecond = 0;
-    stopwatch.textContent = '00 : 00 : 00 : 00';
-    btnStart.textContent = 'Старт';
+    switch (btnRestart.textContent){
+        case 'Круг': {
+            const value = document.createElement('p');
+            value.textContent = stopwatch.textContent;
+            container.appendChild(value);
+            break
+        }
+        case 'Сброс': {
+            hour = 0;
+            minute = 0;
+            second = 0;
+            milsecond = 0;
+            stopwatch.textContent = '00 : 00 : 00 : 00';
+            container.innerHTML = '';
+            break
+        }
+    }
+
+
 })
 
 btnStart.addEventListener('click', () => {
@@ -37,11 +50,13 @@ btnStart.addEventListener('click', () => {
         case 'Старт': {
             secundomerID = setInterval(timer, 10);
             btnStart.textContent = 'Пауза';
+            btnRestart.textContent = 'Круг';
             break;
         }
         case 'Пауза': {
             clearInterval(secundomerID);
             btnStart.textContent = 'Старт';
+            btnRestart.textContent = 'Сброс';
         }
     }
 
